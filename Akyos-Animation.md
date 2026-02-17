@@ -1,162 +1,559 @@
 # Akyos Animation
-🚀 **Akyos Animation** est une librairie JavaScript et CSS légère, modulaire et performante, permettant d'ajouter des animations fluides et personnalisables à vos projets.
 
-## 🛆 Installation
-Installez la librairie via npm ou yarn :
+🚀 **Akyos Animation** est une librairie JavaScript légère, modulaire et ultra-performante pour créer des animations fluides déclenchées au scroll.
 
-```sh
-yarn add akyos-animation
-# ou avec npm
+## ✨ Caractéristiques
+
+- 🎯 **Léger** : ~1-2 kB par animation (avec tree-shaking)
+- 🎨 **Modulaire** : Importez uniquement ce dont vous avez besoin
+- ⚡ **Performant** : Basé sur GSAP & Lenis
+- 🔧 **Facile** : Utilisable avec des attributs HTML ou en JavaScript
+- 📱 **Responsive** : Fonctionne sur tous les appareils
+- ♿ **Accessible** : Compatible avec les préférences utilisateur
+
+---
+
+## 📦 Installation
+
+```bash
 npm install akyos-animation
+# ou
+yarn add akyos-animation
 ```
 
-## 🚀 Utilisation
+### Dépendances peer requises
 
-### **1️⃣ Avec les attributs HTML ([AkyosAttributeLoader](#fonctionnalit%C3%A9s-optionnelles))**
-La librairie peut être facilement utilisée en ajoutant des attributs HTML à vos éléments, sans écrire manuellement du JavaScript :
+```bash
+npm install gsap lenis
+```
+
+---
+
+## 🚀 Démarrage rapide
+
+### Option 1 : Avec attributs HTML (Recommandé)
+
+Le moyen le plus simple ! Aucun JavaScript à écrire pour chaque animation.
 
 ```html
-<h1 akyos-animation-name="textOverflow" akyos-animation-duration="1.2" akyos-animation-delay="0.3">
-  Bonjour avec une animation !
+<!-- Dans votre HTML -->
+<h1 akyos-animation-name="translate" 
+    akyos-animation-direction="left" 
+    akyos-animation-distance="100">
+    Mon titre animé
 </h1>
 ```
 
-Et dans vos scripts, initialisez simplement l'AkyosAttributeLoader :
-
 ```javascript
-import { AkyosAttributeLoader } from "akyos-animation";
+// Dans votre JavaScript (une seule fois)
+import { AkyosAttributeLoader } from 'akyos-animation';
 
-// Initialisez le loader
 new AkyosAttributeLoader();
 ```
 
-### **2️⃣ Utilisation directe avec JavaScript (paramétrage par code)**
-Importez la classe souhaitée et appliquez-la à votre élément HTML en passant les options suivantes :
+### Option 2 : En JavaScript
+
+Import global (charge toutes les animations) :
 
 ```javascript
-import { AkyosTextOverflow } from "akyos-animation";
+import { AkyosTranslate } from 'akyos-animation';
 
-// Sélectionnez l'élément à animer
-const element = document.querySelector(".my-element");
-
-// Initialisez une animation
-const animation = new AkyosTextOverflow(element, {
-  duration: 0.8,       // Durée de l'animation : 0.8s
-  delay: 0.2,          // Délai avant de commencer : 0.2s
-  easing: "power2.out" // Courbe d'accélération
+const element = document.querySelector('.my-element');
+new AkyosTranslate(element, {
+    direction: 'left',
+    distance: 150
 });
 ```
 
-## 🎭 Liste des Animations Disponibles
-
-| Animation       | Classe JS         | Effet                            |
-| -------------- | ---------------- | -------------------------------- |
-| **Text Overflow** | `AkyosTextOverflow` | Défilement fluide du texte   |
-| **Smooth Scroll** | `AkyosScroll` | Animation de défilement doux |
-
-## ⚙️ Options Disponibles
-Les options suivantes peuvent être passées lors de l'initialisation d'une animation, que ce soit avec du JavaScript ou via les attributs HTML `akyos-animation-*`.
-
-| Option     | Type         | Valeur par défaut | Description |
-| ---------- | ----------- | ---------------- | ----------- |
-| `duration` | `number`    | `0.6`            | Durée de l'animation en secondes |
-| `delay`    | `number`    | `0`              | Délai avant que l'animation ne débute (en secondes) |
-| `easing`   | `string`    | `"power2.out"`   | Courbe d'accélération (`GSAP`) |
-| `from`     | `"up" / "down"` | `"down"`    | Direction de l'animation |
-| `start`    | `string`    | `"top 80%"`      | Point de départ de l'animation dans `ScrollTrigger` |
-| `markers`  | `boolean`   | `false`          | Affiche (ou non) des marqueurs pour déboguer les points de déclenchement de l'animation |
-
-## 🌟 Utilisation avec les attributs HTML
-Pour simplifier l'intégration dans vos projets, vous pouvez utiliser des attributs HTML sur les éléments que vous souhaitez animer.
-
-### Exemple :
-
-```html
-<h1 akyos-animation-name="textOverflow" akyos-animation-duration="1.5" akyos-animation-delay="0.3">
-  Bonjour Monde !
-</h1>
-<div akyos-animation-name="textOverflow" akyos-animation-duration="2" akyos-animation-markers="true">
-  Une animation avec des marqueurs activés.
-</div>
-```
-
-L'attribut `akyos-animation-*` permet de passer directement les options, et l'animation sera appliquée dynamiquement via `AkyosAttributeLoader` :
+**Import optimisé** (charge uniquement l'animation nécessaire) :
 
 ```javascript
-import { AkyosAttributeLoader } from "akyos-animation";
+import { AkyosTranslate } from 'akyos-animation/animations/translate';
 
-new AkyosAttributeLoader(); // Initialise automatiquement les animations identifiées grâce aux attributs
+const element = document.querySelector('.my-element');
+new AkyosTranslate(element, { direction: 'left' });
 ```
 
-## 📁 Fonctionnalités optionnelles
-
-### **AkyosAttributeLoader**
-Le `AkyosAttributeLoader` est une solution clé en main pour appliquer les animations en fonction des attributs HTML. Les paramètres des animations peuvent être définis dans vos templates/descriptions HTML grâce aux propriétés suivantes :
-
-| Attribut HTML              | Description |
-| ------------------------- | ----------- |
-| `akyos-animation-name`   | Nom de l'animation (ex. : `textOverflow`) |
-| `akyos-animation-duration` | Durée de l'animation (en secondes) |
-| `akyos-animation-delay`   | Délai avant le début de l'animation (en secondes) |
-| `akyos-animation-markers` | Active les marqueurs visuels (utile pour déboguer) |
-
-Cela vous permet d'éliminer toute logique JavaScript répétitive.
-
-## ✍️ Style et SCSS
-Importation du style des animations et personnaliser les animations avec vos 
-propres styles.
-
-### **Import du styles**
-Ajoutez le style de la librairie pour les animations dans votre fichier 
-SCSS :
+### Import des styles
 
 ```scss
+// Dans votre fichier SCSS
 @import "akyos-animation/styles";
 ```
 
-Vous pouvez également surcharger les classes avec vos propres 
-style :
+Ou directement en JavaScript :
 
-```scss
-.akyos-animation-text-overflow {
-  font-size: 2rem;
-  color: blue;
+```javascript
+import 'akyos-animation/styles';
+```
+
+---
+
+## 🎭 Animations disponibles
+
+| Animation | Nom d'attribut | Description | Import optimisé |
+|-----------|----------------|-------------|-----------------|
+| **AkyosTranslate** | `translate` | Apparition avec translation (haut, bas, gauche, droite) | `akyos-animation/animations/translate` |
+| **AkyosMask** | `mask` | Révélation avec effet de masque directionnel | `akyos-animation/animations/mask` |
+| **AkyosTextOverflow** | `textOverflow` | Débordement de texte animé | `akyos-animation/animations/textoverflow` |
+| **AkyosParallax** | `parallax` | Effet parallaxe sur les images | `akyos-animation/animations/parallax` |
+| **AkyosBackground** | `background` | Changement de couleur de fond au scroll | `akyos-animation/animations/background` |
+| **AkyosScroll** | `scroll` | Défilement doux (smooth scroll) | `akyos-animation/animations/scroll` |
+
+---
+
+## 📚 Documentation détaillée
+
+### 🔹 AkyosTranslate
+
+Fait apparaître un élément avec une translation et un effet de fondu.
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `direction` | `'top'` \| `'bottom'` \| `'left'` \| `'right'` | `'top'` | Direction de l'animation |
+| `distance` | `number` | `100` | Distance de translation en pixels |
+| `duration` | `number` | `1` | Durée de l'animation en secondes |
+| `delay` | `number` | `0` | Délai avant le début en secondes |
+| `fade` | `boolean` | `true` | Active l'effet de fondu |
+| `ease` | `string` | `'none'` | Courbe d'animation GSAP |
+| `start` | `string` | `'top bottom-=10%'` | Point de départ ScrollTrigger |
+| `end` | `string` | `'bottom bottom-=20%'` | Point de fin ScrollTrigger |
+| `scrub` | `number` | `1` | Synchronisation avec le scroll |
+| `markers` | `boolean` | `false` | Affiche les marqueurs de debug |
+
+#### Exemples
+
+```html
+<!-- Attributs HTML -->
+<div akyos-animation-name="translate" 
+     akyos-animation-direction="left" 
+     akyos-animation-distance="120">
+    Contenu
+</div>
+```
+
+```javascript
+// JavaScript
+import { AkyosTranslate } from 'akyos-animation/animations/translate';
+
+new AkyosTranslate(element, {
+    direction: 'right',
+    distance: 200,
+    duration: 1.5,
+    fade: true
+});
+```
+
+---
+
+### 🔹 AkyosMask
+
+Révèle un élément avec un effet de masque directionnel.
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `direction` | `'top'` \| `'bottom'` \| `'left'` \| `'right'` | `'right'` | Direction du masque |
+| `duration` | `number` | `1` | Durée de l'animation en secondes |
+| `delay` | `number` | `0` | Délai avant le début |
+| `fade` | `boolean` | `true` | Active l'effet de fondu progressif |
+| `ease` | `string` | `'power2.out'` | Courbe d'animation GSAP |
+| `start` | `string` | `'top 85%'` | Point de départ ScrollTrigger |
+| `markers` | `boolean` | `false` | Affiche les marqueurs de debug |
+
+#### Exemples
+
+```html
+<!-- Attributs HTML -->
+<div akyos-animation-name="mask" 
+     akyos-animation-direction="right">
+    Contenu masqué
+</div>
+```
+
+```javascript
+// JavaScript
+import { AkyosMask } from 'akyos-animation/animations/mask';
+
+new AkyosMask(element, {
+    direction: 'left',
+    duration: 1.2,
+    fade: false
+});
+```
+
+---
+
+### 🔹 AkyosTextOverflow
+
+Animation de texte avec effet de débordement (overflow).
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `from` | `'up'` \| `'down'` | `'down'` | Direction d'apparition du texte |
+| `duration` | `number` | `0.6` | Durée de l'animation en secondes |
+| `delay` | `number` | `0` | Délai avant le début |
+| `easing` | `string` | `'power2.out'` | Courbe d'animation GSAP |
+| `start` | `string` | `'top 80%'` | Point de départ ScrollTrigger |
+| `markers` | `boolean` | `false` | Affiche les marqueurs de debug |
+
+#### Exemples
+
+```html
+<!-- Attributs HTML -->
+<h1 akyos-animation-name="textOverflow" 
+    akyos-animation-from="down">
+    Titre animé
+</h1>
+```
+
+```javascript
+// JavaScript
+import { AkyosTextOverflow } from 'akyos-animation/animations/textoverflow';
+
+new AkyosTextOverflow(element, {
+    from: 'up',
+    duration: 0.8,
+    easing: 'power3.out'
+});
+```
+
+---
+
+### 🔹 AkyosParallax
+
+Effet parallaxe sur les images pour créer de la profondeur.
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `speed` | `number` | `1` | Vitesse de l'effet parallaxe |
+| `distance` | `number` | `200` | Distance de déplacement en pixels |
+| `start` | `string` | `'top bottom'` | Point de départ ScrollTrigger |
+| `end` | `string` | `'bottom top'` | Point de fin ScrollTrigger |
+| `markers` | `boolean` | `false` | Affiche les marqueurs de debug |
+
+> **Note** : L'étirement de l'image pour éviter les coupures est calculé automatiquement selon `distance` et `speed`.
+
+#### Structure HTML requise
+
+```html
+<div class="parallax-container" akyos-animation-name="parallax">
+    <img src="image.jpg" alt="Description">
+</div>
+```
+
+#### Exemples
+
+```javascript
+// JavaScript
+import { AkyosParallax } from 'akyos-animation/animations/parallax';
+
+new AkyosParallax(container, {
+    speed: 0.5,
+    distance: 300
+});
+```
+
+---
+
+### 🔹 AkyosBackground
+
+Change la couleur de fond d'un élément (généralement le body) au scroll.
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `className` | `string` | `'bg-primary'` | Classe CSS à ajouter/retirer |
+| `elementToAnimate` | `HTMLElement` | `document.body` | Élément cible pour la classe |
+| `start` | `string` | `'top 80%'` | Point de départ ScrollTrigger |
+| `end` | `string` | `'bottom 20%'` | Point de fin ScrollTrigger |
+| `markers` | `boolean` | `false` | Affiche les marqueurs de debug |
+
+#### CSS requis
+
+Définissez une transition CSS sur l'élément cible :
+
+```css
+body {
+    transition: background-color 0.6s ease-out, color 0.6s ease-out;
+}
+
+body.bg-primary {
+    background-color: #000;
+    color: #fff;
 }
 ```
 
-## 🛠️ Développement Local
-Pour contribuer ou tester des modifications locales :
+#### Exemples
 
-1. Clonez le projet :
+```html
+<!-- Attributs HTML -->
+<section akyos-animation-name="background" 
+         akyos-animation-class-name="bg-dark">
+    Contenu de la section
+</section>
+```
 
-```sh
+```javascript
+// JavaScript
+import { AkyosBackground } from 'akyos-animation/animations/background';
+
+new AkyosBackground(element, {
+    className: 'bg-dark',
+    elementToAnimate: document.body
+});
+```
+
+---
+
+### 🔹 AkyosScroll
+
+Active un défilement doux (smooth scroll) sur toute la page avec Lenis.
+
+#### Options
+
+| Option | Type | Défaut | Description |
+|--------|------|--------|-------------|
+| `lerp` | `number` | `0.1` | Lissage de la position (0-1) |
+| `duration` | `number` | `0.7` | Durée de l'animation de scroll |
+| `wheelMultiplier` | `number` | `0.7` | Multiplicateur de vitesse de la molette |
+
+#### Exemple
+
+```javascript
+// JavaScript uniquement (pas d'attribut HTML)
+import { AkyosScroll } from 'akyos-animation/animations/scroll';
+
+new AkyosScroll({
+    lerp: 0.1,
+    duration: 0.8,
+    wheelMultiplier: 0.8
+});
+```
+
+---
+
+## 🔧 AkyosAttributeLoader
+
+Charge automatiquement les animations depuis les attributs HTML.
+
+### Utilisation
+
+```javascript
+import { AkyosAttributeLoader } from 'akyos-animation/loader';
+
+// Charge toutes les animations présentes dans le DOM
+new AkyosAttributeLoader();
+```
+
+### Convention d'attributs
+
+- **Nom de l'animation** : `akyos-animation-name="nomAnimation"`
+- **Options** : `akyos-animation-option-name="valeur"`
+
+Les noms d'options en **kebab-case** sont automatiquement convertis en **camelCase**.
+
+Exemples :
+- `akyos-animation-class-name` → `className`
+- `akyos-animation-element-to-animate` → `elementToAnimate`
+
+---
+
+## 🎯 Méthodes de cycle de vie
+
+Toutes les animations disposent d'une méthode `destroy()` pour nettoyer les ressources.
+
+```javascript
+const animation = new AkyosTranslate(element, { direction: 'left' });
+
+// Plus tard, nettoyer l'animation
+animation.destroy();
+```
+
+Utile pour les frameworks SPA (React, Vue, Svelte) lors du démontage des composants.
+
+---
+
+## 💡 Exemples d'intégration
+
+### React
+
+```jsx
+import { useEffect, useRef } from 'react';
+import { AkyosTranslate } from 'akyos-animation/animations/translate';
+
+function MyComponent() {
+    const elementRef = useRef(null);
+    const animationRef = useRef(null);
+
+    useEffect(() => {
+        if (elementRef.current) {
+            animationRef.current = new AkyosTranslate(elementRef.current, {
+                direction: 'left',
+                distance: 100
+            });
+        }
+
+        return () => {
+            animationRef.current?.destroy();
+        };
+    }, []);
+
+    return <div ref={elementRef}>Contenu animé</div>;
+}
+```
+
+### Vue 3
+
+```vue
+<template>
+    <div ref="elementRef">Contenu animé</div>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
+import { AkyosTranslate } from 'akyos-animation/animations/translate';
+
+const elementRef = ref(null);
+let animation = null;
+
+onMounted(() => {
+    animation = new AkyosTranslate(elementRef.value, {
+        direction: 'right',
+        distance: 120
+    });
+});
+
+onUnmounted(() => {
+    animation?.destroy();
+});
+</script>
+```
+
+### Vanilla JS avec attributs
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="path/to/akyos-animation/styles.css">
+</head>
+<body>
+    <h1 akyos-animation-name="translate" 
+        akyos-animation-direction="top" 
+        akyos-animation-distance="80">
+        Mon titre
+    </h1>
+
+    <script type="module">
+        import { AkyosAttributeLoader, AkyosScroll } from 'akyos-animation';
+        
+        // Smooth scroll
+        new AkyosScroll();
+        
+        // Active toutes les animations HTML
+        new AkyosAttributeLoader();
+    </script>
+</body>
+</html>
+```
+
+---
+
+## 🛠️ Développement
+
+### Installation
+
+```bash
 git clone https://github.com/akyoscommunication/akyos-animation.git
 cd akyos-animation
+npm install
 ```
 
-2. Installez les dépendances :
+### Scripts
 
-```sh
-yarn install
+```bash
+npm run build     # Build production
+npm run test      # Lance les tests
+npm run docs      # Génère la documentation JSDoc
 ```
 
-3. Lancez le développement en mode `watch` :
+### Tester en local
 
-```sh
-yarn dev
+#### Avec npm link
+
+```bash
+# Dans le dossier de la librairie
+npm link
+
+# Dans votre projet de test
+npm link akyos-animation
 ```
 
-4. Pour livrer un build de production :
+#### Avec chemin relatif
 
-```sh
-yarn build
+```bash
+# Dans votre projet de test
+npm install ../akyos-animation
 ```
 
-## 📝 À propos
-**Akyos Animation** a été développé en utilisant les dernières technologies modernes comme **GSAP** et **TypeScript**, garantissant performance et modularité.
+---
 
-Pour plus d'informations, visitez notre site : [Akyos Communication](https://akyos.com).
+## 📊 Taille du bundle
 
-## 🐝 Licence
-Cette librairie est distribuée sous la licence **MIT**. Utilisez-la librement dans vos projets !
+Grâce au tree-shaking et aux imports optimisés :
 
+- **Import global** : ~8-10 kB (toutes les animations)
+- **Import granulaire** : ~1-2 kB par animation
+
+### Exemple d'optimisation
+
+```javascript
+// ❌ Charge tout (10 kB)
+import { AkyosTranslate } from 'akyos-animation';
+
+// ✅ Charge uniquement Translate (1.5 kB)
+import { AkyosTranslate } from 'akyos-animation/animations/translate';
+```
+
+---
+
+## 🤝 Contribution
+
+Les contributions sont les bienvenues ! N'hésitez pas à :
+
+1. Fork le projet
+2. Créer une branche (`git checkout -b feature/AmazingFeature`)
+3. Commit vos changements (`git commit -m 'Add AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
+
+---
+
+## 📝 License
+
+Distribué sous licence **MIT**. Voir `LICENSE` pour plus d'informations.
+
+---
+
+## 🏢 À propos
+
+Développé avec ❤️ par [Akyos Communication](https://akyos.com)
+
+**Technologies utilisées** : GSAP, Lenis, TypeScript, Sass
+
+---
+
+## 🔗 Liens utiles
+
+- [Documentation GSAP](https://greensock.com/docs/)
+- [Documentation Lenis](https://github.com/studio-freight/lenis)
+- [Site Akyos Communication](https://akyos.com)
